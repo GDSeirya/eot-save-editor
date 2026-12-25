@@ -10,7 +10,7 @@ export const en: Translations = {
     misc: 'Mini-Games',
     appTitle: 'Egg of Time',
     appSubtitle: 'Chrono Trigger DS Editor',
-    version: 'v0.6',
+    version: 'v0.7',
     anotherProjectFrom: 'Another project from',
   },
   topBar: {
