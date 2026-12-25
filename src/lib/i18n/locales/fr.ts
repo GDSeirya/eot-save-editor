@@ -53,6 +53,8 @@ export const fr: Translations = {
     party: 'Équipe',
     editingSlot: 'Édition en Cours',
     selectSlot: 'Sélectionner l’Emplacement',
+    clearSlot: 'Effacer l’emplacement',
+    clearConfirmation: 'Voulez-vous vraiment effacer définitivement l’emplacement {slot} ? Cette modification sera appliquée lors de l’exportation du fichier.',
   },
   dashboard: {
     quickBoostsTitle: 'Améliorations Rapides et Triche',

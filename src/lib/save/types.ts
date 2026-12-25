@@ -43,6 +43,8 @@ export interface SlotData {
   calculatedChecksum: number
   isValidChecksum: boolean
   isInitialized: boolean
+  /** True when the user explicitly cleared this slot; serialized as zeroed slot bytes. */
+  isCleared?: boolean
 
   // Progress & Minigames
   money: number

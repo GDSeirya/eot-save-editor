@@ -53,6 +53,8 @@ export const ja: Translations = {
     party: 'パーティ',
     editingSlot: '編集中のスロット',
     selectSlot: 'このスロットを選択',
+    clearSlot: 'スロットを消去',
+    clearConfirmation: 'セーブスロット {slot} を完全に消去しますか？この変更はセーブファイルの書き出し時に反映されます。',
   },
   dashboard: {
     quickBoostsTitle: 'クイックブースト＆チート',

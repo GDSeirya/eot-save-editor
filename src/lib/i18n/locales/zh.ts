@@ -53,6 +53,8 @@ export const zh: Translations = {
     party: '队伍成员',
     editingSlot: '正在编辑',
     selectSlot: '选择此槽位',
+    clearSlot: '清空槽位',
+    clearConfirmation: '确定要永久清空存档槽位 {slot} 吗？导出存档文件时将应用此更改。',
   },
   dashboard: {
     quickBoostsTitle: '一键增强与快捷秘籍',

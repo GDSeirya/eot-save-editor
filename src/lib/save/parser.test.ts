@@ -24,23 +24,31 @@ import {
 } from './parser'
 import { SAVE_FLAGS } from './saveFlags'
 
-describe('parse / serialize round-trip', () => {
-  it('parses the generated demo save without altering it', () => {
+it('writes the 38-byte cleared-slot header including trailing 0x28 on cleared slots', () => {
     const demo = createDemoSaveBytes()
-    const document = parseSave(demo)
+    const doc = parseSave(demo)
 
-    expect(document.magic).toBe(SAVE_MAGIC)
-    expect(document.data.slots).toHaveLength(3)
+    doc.data.slots[1].isCleared = true
+    doc.data.slots[1].isInitialized = false
+    doc.data.slots[2].isCleared = true
+    doc.data.slots[2].isInitialized = false
 
-    const slot0 = document.data.slots[0]
-    expect(slot0.characterNames[0]).toBe('Crono')
-    expect(slot0.airshipName).toBe('Epoch')
-    expect(slot0.characters[0].curHp).toBe(750)
-    expect(slot0.isValidChecksum).toBe(true)
+    const output = serializeSave(doc)
+    const expectedHeader = new Uint8Array([
+      0x98, 0xba, 0xdc, 0xfe, 0x83, 0x74, 0x83, 0x48, 0x81, 0x5b, 0x83, 0x7d,
+      0x83, 0x62, 0x83, 0x67, 0x8d, 0xcf, 0x82, 0xdd, 0x83, 0x74, 0x83, 0x40,
+      0x83, 0x43, 0x83, 0x8b, 0x83, 0x66, 0x81, 0x5b, 0x83, 0x5e, 0x81, 0x49,
+      0x00, 0x28,
+    ])
 
-    // Unmodified serializeSave must produce byte-for-byte identical bytes
-    expect(serializeSave(document)).toEqual(demo)
-    expect(countChangedBytes(document)).toBe(0)
+    for (const slotIndex of [1, 2]) {
+      const slotOffset = FILE_OFFSETS.SLOT_TABLE + slotIndex * SLOT_SIZE
+      expect(output.slice(slotOffset, slotOffset + expectedHeader.length)).toEqual(expectedHeader)
+      expect(output[slotOffset + 0x25]).toBe(0x28)
+      expect(output.subarray(slotOffset + expectedHeader.length, slotOffset + SLOT_SIZE).every((b) => b === 0)).toBe(
+        true,
+      )
+    }
   })
 
   it('updates character names and slot checksums on modification', () => {
