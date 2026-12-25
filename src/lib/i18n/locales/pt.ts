@@ -53,6 +53,8 @@ export const pt: Translations = {
     party: 'Grupo',
     editingSlot: 'Editando Slot',
     selectSlot: 'Selecionar Slot',
+    clearSlot: 'Limpar slot',
+    clearConfirmation: 'Tem certeza de que deseja apagar permanentemente o slot {slot}? A alteração será incluída ao exportar o arquivo de save.',
   },
   dashboard: {
     quickBoostsTitle: 'Melhorias Rápidas e Trapaças',

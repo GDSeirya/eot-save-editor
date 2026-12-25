@@ -53,6 +53,8 @@ export const es: Translations = {
     party: 'Grupo',
     editingSlot: 'Editando Ranura',
     selectSlot: 'Seleccionar Ranura',
+    clearSlot: 'Borrar ranura',
+    clearConfirmation: '¿Seguro que quieres borrar permanentemente la ranura {slot}? El cambio se incluirá al exportar el archivo de guardado.',
   },
   dashboard: {
     quickBoostsTitle: 'Mejoras Rápidas y Trucos',

@@ -53,6 +53,8 @@ export const en: Translations = {
     party: 'Party',
     editingSlot: 'Editing Slot',
     selectSlot: 'Select Slot',
+    clearSlot: 'Clear slot',
+    clearConfirmation: 'Are you sure you want to permanently clear save slot {slot}? This change will be included when you export the save file.',
   },
   dashboard: {
     quickBoostsTitle: 'Quick Boosts & Cheats',

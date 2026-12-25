@@ -73,6 +73,8 @@ export interface Translations {
     party: string
     editingSlot: string
     selectSlot: string
+    clearSlot: string
+    clearConfirmation: string
   }
   // Dashboard
   dashboard: {

@@ -163,6 +163,22 @@ export default function App() {
     })
   }
 
+  const handleClearSlot = (slotIdx: number) => {
+    if (!data) return
+    const slot = data.slots[slotIdx]
+    if (!slot || !slot.isInitialized) return
+    const confirmed = window.confirm(t.slotDialog.clearConfirmation.replace('{slot}', String(slotIdx + 1)))
+    if (!confirmed) return
+    setData({
+      ...data,
+      slots: data.slots.map((entry, idx) =>
+        idx === slotIdx
+          ? { ...entry, isInitialized: false, isCleared: true }
+          : entry,
+      ),
+    })
+  }
+
   const handleSelectTab = (tab: NavTab) => {
     startViewTransitionSafe(
       () => {
@@ -185,7 +201,7 @@ export default function App() {
     if (!data) return
     const activeIdx = data.activeSlotIndex
     const updatedSlots = data.slots.map((slot, idx) =>
-      idx === activeIdx ? { ...slot, isInitialized: true, ...patch } : slot,
+      idx === activeIdx ? { ...slot, isInitialized: true, isCleared: false, ...patch } : slot,
     )
     setData({ ...data, slots: updatedSlots })
   }
@@ -507,6 +523,7 @@ export default function App() {
             open={isSlotDialogOpen}
             slots={data.slots}
             activeSlotIndex={data.activeSlotIndex}
+            onClearSlot={handleClearSlot}
             onSelectSlot={(slotIdx) => {
               startViewTransitionSafe(
                 () => {

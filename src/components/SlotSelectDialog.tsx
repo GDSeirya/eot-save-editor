@@ -15,6 +15,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded'
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded'
 import FolderOpenRoundedIcon from '@mui/icons-material/FolderOpenRounded'
 import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded'
+import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded'
 import { CharacterPortrait } from './CharacterPortrait'
 import { CHARACTER_LABELS, SAVE_LOCATIONS, type LocalizedName, type SlotData } from '@/lib/save'
 import { useI18n, type Locale } from '@/lib/i18n'
@@ -30,6 +31,7 @@ interface SlotSelectDialogProps {
   slots: SlotData[]
   activeSlotIndex: number
   onSelectSlot: (index: number) => void
+  onClearSlot: (index: number) => void
   onClose?: () => void
   canDismiss?: boolean
 }
@@ -49,6 +51,7 @@ export function SlotSelectDialog({
   slots,
   activeSlotIndex,
   onSelectSlot,
+  onClearSlot,
   onClose,
   canDismiss = true,
 }: SlotSelectDialogProps) {
@@ -318,7 +321,7 @@ export function SlotSelectDialog({
                     </Box>
 
                     {/* Action Button */}
-                    <Box sx={{ mt: 'auto', pt: 1 }}>
+                    <Box sx={{ mt: 'auto', pt: 1, display: 'flex', gap: 1 }}>
                       <Button
                         fullWidth
                         variant={isSelected ? 'contained' : 'outlined'}
@@ -330,6 +333,20 @@ export function SlotSelectDialog({
                         sx={{ borderRadius: 2.5 }}
                       >
                         {isSelected ? t.slotDialog.editingSlot : `${t.slotDialog.selectSlot} ${idx + 1}`}
+                      </Button>
+                      <Button
+                        color="error"
+                        variant="outlined"
+                        disabled={!slot.isInitialized}
+                        title={t.slotDialog.clearSlot}
+                        aria-label={`${t.slotDialog.clearSlot} ${idx + 1}`}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onClearSlot(idx)
+                        }}
+                        sx={{ minWidth: 48, px: 1, borderRadius: 2.5 }}
+                      >
+                        <DeleteOutlineRoundedIcon />
                       </Button>
                     </Box>
                   </CardContent>
